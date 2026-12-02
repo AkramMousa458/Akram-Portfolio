@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { Download, Github, Linkedin, MapPin } from "lucide-react";
 import { profile, socialLinks } from "@/data/profile";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { ProfilePortrait } from "@/components/ui/ProfilePortrait";
 import { useI18n } from "@/i18n/provider";
 
 export function Hero() {
@@ -20,6 +20,16 @@ export function Hero() {
     >
       <div className="pointer-events-none absolute inset-0 bg-radial-green opacity-80" />
       <div className="pointer-events-none absolute inset-0 bg-radial-soft" />
+
+      {/* Soft drifting glow */}
+      {!prefersReducedMotion ? (
+        <motion.div
+          aria-hidden
+          className="pointer-events-none absolute -right-20 top-24 h-72 w-72 rounded-full bg-accent/10 blur-3xl"
+          animate={{ x: [0, -30, 0], y: [0, 20, 0], opacity: [0.35, 0.55, 0.35] }}
+          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+        />
+      ) : null}
 
       <div className="container-wide section-padding relative">
         <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
@@ -107,48 +117,30 @@ export function Hero() {
             >
               {socialLinks
                 .filter((link) => link.icon !== "email")
-                .map((link) => (
-                  <a
+                .map((link, index) => (
+                  <motion.a
                     key={link.label}
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={link.label}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-foreground-muted transition-all hover:border-accent hover:text-accent"
+                    whileHover={prefersReducedMotion ? undefined : { y: -3, scale: 1.06 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 18, delay: index * 0.02 }}
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-foreground-muted transition-colors hover:border-accent hover:text-accent hover:shadow-glow-sm"
                   >
                     {link.icon === "github" ? (
                       <Github className="h-4 w-4" />
                     ) : (
                       <Linkedin className="h-4 w-4" />
                     )}
-                  </a>
+                  </motion.a>
                 ))}
             </motion.div>
           </div>
 
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.15 }}
-            className="relative order-1 mx-auto w-full max-w-[320px] sm:max-w-[360px] lg:order-2 lg:ms-auto lg:max-w-[380px]"
-          >
-            <div className="pointer-events-none absolute -inset-8 rounded-full bg-accent/20 blur-3xl" />
-
-            <div className="relative overflow-hidden rounded-[2rem] border border-accent/30 bg-[#141814] shadow-glow">
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(182,255,92,0.16),transparent_55%)]" />
-              <div className="relative aspect-[4/5]">
-                <Image
-                  src={profile.photo}
-                  alt={profile.name}
-                  fill
-                  priority
-                  className="object-cover object-[center_12%] transition duration-700 hover:scale-[1.03]"
-                  sizes="(max-width: 768px) 320px, 380px"
-                />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-[#141814] to-transparent" />
-              </div>
-            </div>
-          </motion.div>
+          <div className="order-1 lg:order-2 lg:ms-auto">
+            <ProfilePortrait />
+          </div>
         </div>
       </div>
     </section>

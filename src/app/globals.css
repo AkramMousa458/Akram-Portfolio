@@ -116,3 +116,21 @@ body.font-arabic {
 ::-webkit-scrollbar-thumb:hover {
   background: #3a3a3a;
 }
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.06);
+  }
+}
+
+@layer utilities {
+  .animate-soft-pulse {
+    animation: soft-pulse 5s ease-in-out infinite;
+  }
+}

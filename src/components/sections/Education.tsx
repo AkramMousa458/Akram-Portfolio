@@ -22,7 +22,7 @@ export function Education() {
 
         <div className="mx-auto grid max-w-5xl gap-6 lg:grid-cols-[1.1fr_0.9fr]">
           <Reveal>
-            <div className="h-full rounded-2xl border border-border bg-background-elevated/70 p-8">
+            <div className="h-full rounded-2xl border border-border bg-background-elevated/70 p-8 transition-all duration-300 hover:-translate-y-1 hover:border-accent/30 hover:shadow-glow-sm">
               <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-accent-soft text-accent">
                 <GraduationCap className="h-6 w-6" />
               </div>
@@ -36,7 +36,7 @@ export function Education() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="h-full rounded-2xl border border-border bg-background-elevated/70 p-8">
+            <div className="h-full rounded-2xl border border-border bg-background-elevated/70 p-8 transition-all duration-300 hover:-translate-y-1 hover:border-accent/30 hover:shadow-glow-sm">
               <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-accent-soft text-accent">
                 <BookOpen className="h-6 w-6" />
               </div>

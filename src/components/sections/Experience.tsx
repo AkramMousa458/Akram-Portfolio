@@ -33,7 +33,7 @@ export function Experience() {
                         : "md:col-start-2 md:ps-12"
                     }
                   >
-                    <div className="rounded-2xl border border-border bg-background-elevated/70 p-6 transition-colors hover:border-accent/30">
+                    <div className="rounded-2xl border border-border bg-background-elevated/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/30 hover:shadow-glow-sm">
                       <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
                         {item.startDate} — {item.endDate}
                       </p>

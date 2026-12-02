@@ -65,7 +65,7 @@ export function Contact() {
             <div className="mt-10 grid gap-4 sm:grid-cols-2">
               <a
                 href={`mailto:${profile.email}`}
-                className="rounded-2xl border border-border bg-background/50 p-5 transition-colors hover:border-accent/40"
+                className="rounded-2xl border border-border bg-background/50 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-glow-sm"
               >
                 <Mail className="mb-3 h-5 w-5 text-accent" />
                 <p className="text-sm text-foreground-subtle">{t.email}</p>
@@ -74,7 +74,7 @@ export function Contact() {
                 </p>
               </a>
 
-              <div className="rounded-2xl border border-border bg-background/50 p-5">
+              <div className="rounded-2xl border border-border bg-background/50 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/40">
                 <MapPin className="mb-3 h-5 w-5 text-accent" />
                 <p className="text-sm text-foreground-subtle">{t.location}</p>
                 <p className="mt-1 text-sm text-white">{t.locationValue}</p>
@@ -88,7 +88,7 @@ export function Contact() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-2xl border border-border bg-background/50 p-5 transition-colors hover:border-accent/40"
+                    className="rounded-2xl border border-border bg-background/50 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-glow-sm"
                   >
                     {link.icon === "github" ? (
                       <Github className="mb-3 h-5 w-5 text-accent" />

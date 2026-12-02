@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import type { ProjectMeta } from "@/data/projects";
 import { MockPhone } from "@/components/projects/MockPhone";
 import { Reveal } from "@/components/ui/Reveal";
@@ -26,6 +27,7 @@ type ProjectShowcaseProps = {
 };
 
 export function ProjectShowcase({ project, reverse }: ProjectShowcaseProps) {
+  const prefersReducedMotion = useReducedMotion();
   const { locale, dictionary } = useI18n();
   const t = dictionary.projects;
   const content = t.items[project.slug as keyof typeof t.items];
@@ -34,9 +36,11 @@ export function ProjectShowcase({ project, reverse }: ProjectShowcaseProps) {
     "achievement" in content ? (content.achievement as string | undefined) : undefined;
 
   return (
-    <article
+    <motion.article
+      whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+      transition={{ type: "spring", stiffness: 260, damping: 22 }}
       className={cn(
-        "relative overflow-hidden rounded-[2rem] border border-border bg-background-elevated/40",
+        "relative overflow-hidden rounded-[2rem] border border-border bg-background-elevated/40 transition-colors hover:border-accent/30",
         project.featured && "border-accent/35 shadow-glow-sm",
       )}
     >
@@ -143,6 +147,7 @@ export function ProjectShowcase({ project, reverse }: ProjectShowcaseProps) {
               accent={project.accent}
               variant={variants[0]}
               offset="up"
+              floatDelay={0}
               label="Mock"
             />
             {variants[1] ? (
@@ -152,6 +157,7 @@ export function ProjectShowcase({ project, reverse }: ProjectShowcaseProps) {
                 accent={project.accent}
                 variant={variants[1]}
                 offset="down"
+                floatDelay={0.6}
                 className="hidden sm:block"
                 label="Mock"
               />
@@ -163,6 +169,6 @@ export function ProjectShowcase({ project, reverse }: ProjectShowcaseProps) {
           </p>
         </Reveal>
       </div>
-    </article>
+    </motion.article>
   );
 }
