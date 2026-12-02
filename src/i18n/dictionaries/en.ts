@@ -334,6 +334,6 @@ const en = {
     backHome: "Back home",
     browseProjects: "Browse projects",
   },
-} as const;
+};
 
 export default en;
