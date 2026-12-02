@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" fill="none">
+  <rect width="390" height="844" fill="#07140F"/>
+  <text x="28" y="80" fill="#fff" font-family="Arial,sans-serif" font-size="22" font-weight="700">Progress</text>
+  <rect x="28" y="140" width="334" height="100" rx="18" fill="#ffffff0d" stroke="#34D39933"/>
+  <rect x="28" y="260" width="334" height="100" rx="18" fill="#ffffff0d"/>
+  <rect x="28" y="380" width="334" height="100" rx="18" fill="#ffffff0d"/>
+  <text x="70" y="780" fill="#ffffff4d" font-family="Arial,sans-serif" font-size="11">TEMPORARY MOCKUP — REPLACE LATER</text>
+</svg>

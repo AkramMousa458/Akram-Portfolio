@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" fill="none">
+  <rect width="390" height="844" fill="#140A12"/>
+  <text x="28" y="70" fill="#F472B6" font-family="Arial,sans-serif" font-size="12" letter-spacing="3">HEALTHCARE</text>
+  <text x="28" y="110" fill="#fff" font-family="Arial,sans-serif" font-size="28" font-weight="700">PharmyGo</text>
+  <rect x="28" y="150" width="334" height="360" rx="24" fill="#152033" stroke="#F472B644"/>
+  <circle cx="195" cy="300" r="70" fill="none" stroke="#ffffff18" stroke-width="2"/>
+  <circle cx="195" cy="300" r="40" fill="none" stroke="#ffffff18" stroke-width="2"/>
+  <circle cx="195" cy="300" r="8" fill="#F472B6"/>
+  <text x="100" y="560" fill="#F472B6" font-family="Arial,sans-serif" font-size="14">A+ Graduation Project</text>
+  <text x="70" y="780" fill="#ffffff4d" font-family="Arial,sans-serif" font-size="11">TEMPORARY MOCKUP — REPLACE LATER</text>
+</svg>

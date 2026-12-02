@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0A0A0A"/>
+  <rect width="1200" height="630" fill="url(#og)"/>
+  <text x="80" y="220" fill="#B6FF5C" font-family="Arial,sans-serif" font-size="28" letter-spacing="6">FLUTTER DEVELOPER</text>
+  <text x="80" y="320" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="72" font-weight="700">Akram Mousa</text>
+  <text x="80" y="390" fill="#A1A1AA" font-family="Arial,sans-serif" font-size="28">Building products that make a difference.</text>
+  <text x="80" y="520" fill="#71717A" font-family="Arial,sans-serif" font-size="20">Cairo, Egypt · 2+ Years Experience</text>
+  <defs>
+    <radialGradient id="og" cx="80%" cy="20%" r="70%">
+      <stop stop-color="#B6FF5C" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#0A0A0A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>
