@@ -1,6 +1,6 @@
-import type en from "./en";
+import type { Dictionary } from "@/i18n/get-dictionary";
 
-const ar: typeof en = {
+const ar: Dictionary = {
   meta: {
     title: "أكرم موسى | مطور Flutter",
     description:
